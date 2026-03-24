@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NexusAI — Smart Chat & Image Studio</title>
+  <meta name="description" content="NexusAI: A powerful AI chatbot with text generation and image creation in one elegant interface." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- ===================== APP SHELL ===================== -->
+  <div class="app-shell">
+
+    <!-- ====== SIDEBAR ====== -->
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-header">
+        <div class="logo">
+          <div class="logo-icon">&#10022;</div>
+          <span class="logo-text">NexusAI</span>
+        </div>
+        <button class="sidebar-close" id="sidebarClose" aria-label="Close sidebar">&#10005;</button>
+      </div>
+
+      <nav class="sidebar-nav">
+        <button class="nav-btn active" id="navChat" data-tab="chat">
+          <span class="nav-icon">&#128172;</span>
+          <span>Chat</span>
+        </button>
+        <button class="nav-btn" id="navImage" data-tab="image">
+          <span class="nav-icon">&#127912;</span>
+          <span>Image Studio</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <!-- Dark / Light mode toggle -->
+        <div class="theme-toggle-row">
+          <span class="theme-label">Dark Mode</span>
+          <label class="toggle-switch" aria-label="Toggle dark/light mode">
+            <input type="checkbox" id="themeToggle" checked />
+            <span class="toggle-track">
+              <span class="toggle-thumb"></span>
+            </span>
+          </label>
+        </div>
+        <button class="clear-btn" id="clearChat">&#128465; Clear Chat</button>
+      </div>
+    </aside>
+
+    <!-- ====== MAIN CONTENT ====== -->
+    <main class="main-content">
+
+      <!-- Top Bar -->
+      <header class="topbar">
+        <button class="menu-btn" id="menuBtn" aria-label="Open sidebar">
+          <span></span><span></span><span></span>
+        </button>
+        <h1 class="topbar-title" id="topbarTitle">AI Chat</h1>
+        <div class="topbar-actions">
+          <span class="model-badge" id="modelBadge">GPT-4o Mini</span>
+        </div>
+      </header>
+
+      <!-- ============================================================
+           TAB: CHAT
+      ============================================================ -->
+      <section class="tab-panel active" id="tabChat">
+
+        <!-- Chat history window -->
+        <div class="chat-window" id="chatWindow" role="log" aria-live="polite">
+
+          <!-- Welcome message rendered by JS on load -->
+          <div class="welcome-screen" id="welcomeScreen">
+            <div class="welcome-icon">&#129302;</div>
+            <h2>Welcome to NexusAI</h2>
+            <p>Ask me anything, or type <code>/image &lt;prompt&gt;</code> to generate an image directly in the chat!</p>
+            <div class="quick-prompts">
+              <button class="quick-chip">&#128214; Explain quantum computing</button>
+              <button class="quick-chip">&#9997; Write me a poem</button>
+              <button class="quick-chip">&#128736; Debug my JavaScript</button>
+              <button class="quick-chip">/image a futuristic city at night</button>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- Input area -->
+        <div class="input-area">
+          <div class="input-wrapper">
+            <textarea
+              id="chatInput"
+              class="chat-input"
+              placeholder='Type a message or /image &lt;prompt&gt; …'
+              rows="1"
+              aria-label="Chat input"
+              autocomplete="off"
+            ></textarea>
+            <div class="input-actions">
+              <button class="action-btn img-btn" id="imgModeBtn" title="Generate Image">&#127912;</button>
+              <button class="send-btn" id="sendBtn" aria-label="Send message">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                  <line x1="22" y1="2" x2="11" y2="13"></line>
+                  <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
+                </svg>
+              </button>
+            </div>
+          </div>
+          <p class="input-hint">Press <kbd>Enter</kbd> to send · <kbd>Shift+Enter</kbd> for new line · type <code>/image</code> for art</p>
+        </div>
+      </section>
+
+      <!-- ============================================================
+           TAB: IMAGE STUDIO
+      ============================================================ -->
+      <section class="tab-panel" id="tabImage">
+        <div class="studio-container">
+          <div class="studio-header">
+            <h2>&#127912; Image Studio</h2>
+            <p>Describe what you want to see and let AI paint it for you.</p>
+          </div>
+
+          <!-- Prompt + controls -->
+          <div class="studio-form">
+            <textarea
+              id="imagePromptInput"
+              class="studio-textarea"
+              placeholder="e.g. A photorealistic dragon soaring over a neon-lit cyberpunk city at dusk…"
+              rows="3"
+            ></textarea>
+
+            <!-- Style presets -->
+            <div class="style-presets">
+              <span class="preset-label">Style:</span>
+              <button class="preset-chip active" data-style="">None</button>
+              <button class="preset-chip" data-style="photorealistic, 8k">&#128247; Photo</button>
+              <button class="preset-chip" data-style="digital art, concept art, artstation">&#127912; Digital Art</button>
+              <button class="preset-chip" data-style="oil painting, impressionist">&#128396; Painting</button>
+              <button class="preset-chip" data-style="cinematic, film still, dramatic lighting">&#127909; Cinematic</button>
+              <button class="preset-chip" data-style="anime style, studio ghibli">&#127868; Anime</button>
+            </div>
+
+            <button class="generate-btn" id="generateBtn">
+              <span class="btn-icon">✨</span>
+              <span class="btn-text">Generate Image</span>
+            </button>
+          </div>
+
+          <!-- Output area -->
+          <div class="studio-output" id="studioOutput">
+            <div class="studio-placeholder">
+              <div class="placeholder-icon">&#127912;</div>
+              <p>Your generated image will appear here</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <!-- =================== API CONFIG MODAL =================== -->
+  <div class="modal-overlay" id="configModal">
+    <div class="modal">
+      <h2>&#128273; API Configuration</h2>
+      <p class="modal-desc">Enter your API keys to activate NexusAI. Keys are stored only in your browser's local storage.</p>
+
+      <div class="form-group">
+        <label for="openRouterKey">OpenRouter API Key</label>
+        <input type="password" id="openRouterKey" placeholder="sk-or-v1-..." autocomplete="off" />
+        <a href="https://openrouter.ai/keys" target="_blank" class="get-key-link">Get a free key ↗</a>
+      </div>
+
+      <div class="form-group">
+        <label for="hfKey">Hugging Face Token</label>
+        <input type="password" id="hfKey" placeholder="hf_..." autocomplete="off" />
+        <a href="https://huggingface.co/settings/tokens" target="_blank" class="get-key-link">Get a free token ↗</a>
+      </div>
+
+      <div class="form-group">
+        <label for="modelSelect">Chat Model</label>
+        <select id="modelSelect">
+          <option value="openai/gpt-4o-mini">GPT-4o Mini (recommended)</option>
+          <option value="openai/gpt-4o">GPT-4o</option>
+          <option value="anthropic/claude-3-haiku">Claude 3 Haiku</option>
+          <option value="google/gemini-flash-1.5">Gemini Flash 1.5</option>
+          <option value="meta-llama/llama-3.1-8b-instruct:free">Llama 3.1 8B (Free)</option>
+          <option value="mistralai/mistral-7b-instruct:free">Mistral 7B (Free)</option>
+        </select>
+      </div>
+
+      <div class="modal-actions">
+        <button class="modal-save-btn" id="saveConfigBtn">Save &amp; Launch &#128640;</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
